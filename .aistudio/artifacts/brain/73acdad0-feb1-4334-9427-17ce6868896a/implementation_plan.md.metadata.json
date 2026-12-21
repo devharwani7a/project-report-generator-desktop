@@ -1,0 +1,6 @@
+{
+  "summary":  "Plan to fix the WiX LGHT0094 missing icon error during Windows .msi packaging by generating a multi-resolution Windows icon, configuring electron-builder to embed it, and cleaning stale MSI artifacts before rebuilding.",
+  "updatedAt":  "2026-12-21T18:08:33.605121858Z",
+  "requestFeedback":  true,
+  "userFacing":  true
+}

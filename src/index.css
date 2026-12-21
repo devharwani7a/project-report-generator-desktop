@@ -1,0 +1,91 @@
+@import "@fontsource/plus-jakarta-sans/500.css";
+@import "@fontsource/plus-jakarta-sans/600.css";
+@import "@fontsource/plus-jakarta-sans/700.css";
+@import "@fontsource/public-sans/400.css";
+@import "@fontsource/public-sans/500.css";
+@import "@fontsource/public-sans/600.css";
+@import "@fontsource/public-sans/700.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/ibm-plex-mono/600.css";
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Public Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #F2F5F3;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F7FAF8;
+  --color-border-hairline: #DCE3DF;
+  --color-border-strong: #C3CEC8;
+  --color-ink: #111B2B;
+  --color-ink-secondary: #475569;
+  --color-ink-muted: #64748B;
+  --color-accent: #1B4332;
+  --color-accent-hover: #143326;
+  --color-accent-soft: #EAF2EE;
+  --color-accent-warm: #9A6B2F;
+  --color-status-ok: #15803D;
+  --color-status-ok-bg: #F0FDF4;
+  --color-status-warn: #B45309;
+  --color-status-warn-bg: #FFFBEB;
+  --color-status-err: #B91C1C;
+  --color-status-err-bg: #FEF2F2;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-canvas);
+    background-image:
+      radial-gradient(circle at 8% 0%, rgba(27, 67, 50, 0.055), transparent 42%),
+      radial-gradient(circle at 92% 4%, rgba(154, 107, 47, 0.045), transparent 36%);
+    background-attachment: fixed;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+
+  table {
+    font-variant-numeric: tabular-nums;
+  }
+
+  button, a {
+    cursor: pointer;
+  }
+
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  button:focus-visible,
+  a:focus-visible {
+    outline: 2px solid #1B4332;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    max-width: none !important;
+  }
+}

@@ -1,0 +1,39 @@
+appId: com.arthareport.desktop
+productName: ArthaReport Desktop
+copyright: Copyright © 2026 ArthaReport
+
+directories:
+  buildResources: build
+  output: release
+
+files:
+  - electron/**/*
+  - package.json
+  - node_modules/**/*
+  - "!node_modules/**/*.map"
+
+extraResources:
+  - from: dist
+    to: dist
+  - from: server.js
+    to: server.js
+  - from: public/assets/fonts
+    to: public/assets/fonts
+  - from: build/icon.ico
+    to: icon.ico
+
+win:
+  icon: build/icon.ico
+  target:
+    - target: msi
+      arch:
+        - x64
+  artifactName: ArthaReport-Setup-${version}-${arch}.${ext}
+
+msi:
+  oneClick: false
+  perMachine: false
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: ArthaReport Desktop
+  runAfterFinish: true
